@@ -23,8 +23,12 @@ public class Main {
                     System.out.println("Vous avez " + taches.size() + " taches");
                 }
                 case 2 -> {
-                    for (int i = 1; i <= 3; i++) {
-                        System.out.println("Tache n°" + i);
+                    if (taches.isEmpty()) {
+                        System.out.println("il n'y aucune tâches aujourd'hui");
+                    } else {
+                        for (int i = 0; i < taches.size(); i++) {
+                            System.out.println("Tache n°" + (i + 1) + ": " + taches.get(i));
+                            }
                     }
                 }
                 case 3 -> System.out.println("Au revoir !");
