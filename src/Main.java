@@ -8,10 +8,12 @@ public class Main {
         String nomAP = "MyToDoList";
         System.out.println("===" + nomAP + "===");
         int choix = 0;
-        while (choix != 3) {
+        int effacer = 0;
+        while (choix != 4) {
             System.out.println("1. Ajouter une tâche");
             System.out.println("2. Voir les tâches");
-            System.out.println("3. Quitter");
+            System.out.println("3. Effacer une tâche");
+            System.out.println("4. Quitter");
             System.out.print("Votre choix : ");
             choix = scanner.nextInt();
             scanner.nextLine();
@@ -19,20 +21,31 @@ public class Main {
                 case 1 -> {
                     System.out.println("tapez la tache que vous voulez ajouter");
                     taches.add(scanner.nextLine());
-                    taches.size();
                     System.out.println("Vous avez " + taches.size() + " taches");
                 }
                 case 2 -> {
                     if (taches.isEmpty()) {
-                        System.out.println("il n'y aucune tâches aujourd'hui");
+                        System.out.println("il n'y a aucune tâche aujourd'hui");
                     } else {
                         for (int i = 0; i < taches.size(); i++) {
                             System.out.println("Tache n°" + (i + 1) + ": " + taches.get(i));
                             }
                     }
                 }
-                case 3 -> System.out.println("Au revoir !");
-                default -> System.out.println("Choix invalide, tape 1, 2 ou 3.");
+                case 3 -> {
+                    System.out.println("Séléctionner la tache a effacer");
+                    effacer = scanner.nextInt();
+                    scanner.nextLine();
+                    if (effacer >= 1 && effacer <= taches.size()) {
+                        System.out.println("Tache n°" + effacer + " : " + "'" + taches.remove((effacer - 1)) + "'" + " a été effacée.");
+                    } else {
+                        System.out.println("Impossible de taper 0 ou de supprimé une tache inexistante !");
+                    }
+                }
+
+
+                case 4 -> System.out.println("Au revoir !");
+                default -> System.out.println("Choix invalide, tape 1, 2, 3 ou 4.");
             }
         }
     }
