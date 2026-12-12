@@ -4,7 +4,7 @@ import java.util.ArrayList;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        ArrayList<String> taches = new ArrayList<>();
+        ArrayList<Tache> taches = new ArrayList<>();
         String nomAP = "MyToDoList";
         System.out.println("===" + nomAP + "===");
         int choix = 0;
@@ -20,7 +20,11 @@ public class Main {
             switch (choix) {
                 case 1 -> {
                     System.out.println("tapez la tache que vous voulez ajouter");
-                    taches.add(scanner.nextLine());
+                    String nom = scanner.nextLine();
+                    System.out.println("tapez la date ou vous voulez effectuer cette tache");
+                    String date = scanner.nextLine();
+                    Tache tache = new Tache(nom,date);
+                    taches.add(tache);
                     System.out.println("Vous avez " + taches.size() + " taches");
                 }
                 case 2 -> {
@@ -28,7 +32,7 @@ public class Main {
                         System.out.println("il n'y a aucune tâche aujourd'hui");
                     } else {
                         for (int i = 0; i < taches.size(); i++) {
-                            System.out.println("Tache n°" + (i + 1) + ": " + taches.get(i));
+                            System.out.println("Tache n°" + (i + 1) + ": " + taches.get(i).getNom() + " pour le " + taches.get(i).getDate());
                             }
                     }
                 }
@@ -37,7 +41,7 @@ public class Main {
                     effacer = scanner.nextInt();
                     scanner.nextLine();
                     if (effacer >= 1 && effacer <= taches.size()) {
-                        System.out.println("Tache n°" + effacer + " : " + "'" + taches.remove((effacer - 1)) + "'" + " a été effacée.");
+                        System.out.println("Tache n°" + effacer + " : " + "'" + taches.remove((effacer - 1)).getNom() + "'" + " a été effacée.");
                     } else {
                         System.out.println("Impossible de taper 0 ou de supprimé une tache inexistante !");
                     }
