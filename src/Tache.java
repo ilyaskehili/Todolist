@@ -1,12 +1,12 @@
 public class Tache {
     private String nom;
     private String date;
-    private boolean finis;
-
+    private boolean finis = false;
 
     public Tache(String tacheNom, String tacheDate) {
         nom = tacheNom;
         date = tacheDate;
+
     }
 
     public String getNom() {
@@ -17,4 +17,11 @@ public class Tache {
         return date;
     }
 
+    public boolean getFinis() {
+        return finis;
+    }
+
+    public void setFinis(boolean finis) {
+        this.finis = finis;
+    }
 }

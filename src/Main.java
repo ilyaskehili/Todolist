@@ -9,11 +9,13 @@ public class Main {
         System.out.println("===" + nomAP + "===");
         int choix = 0;
         int effacer = 0;
-        while (choix != 4) {
+        int valider = 0;
+        while (choix != 5) {
             System.out.println("1. Ajouter une tâche");
             System.out.println("2. Voir les tâches");
             System.out.println("3. Effacer une tâche");
-            System.out.println("4. Quitter");
+            System.out.println("4. Valider une tache");
+            System.out.println("5. Quitter");
             System.out.print("Votre choix : ");
             choix = scanner.nextInt();
             scanner.nextLine();
@@ -32,8 +34,12 @@ public class Main {
                         System.out.println("il n'y a aucune tâche aujourd'hui");
                     } else {
                         for (int i = 0; i < taches.size(); i++) {
-                            System.out.println("Tache n°" + (i + 1) + ": " + taches.get(i).getNom() + " pour le " + taches.get(i).getDate());
+                            if (taches.get(i).getFinis()) {
+                            System.out.println("Tache n°" + (i + 1) + ": " + taches.get(i).getNom() + " [X] " + " pour le " + taches.get(i).getDate());
+                            } else {
+                                System.out.println("Tache n°" + (i + 1) + ": " + taches.get(i).getNom() + " [ ] " + " pour le " + taches.get(i).getDate());
                             }
+                        }
                     }
                 }
                 case 3 -> {
@@ -48,8 +54,20 @@ public class Main {
                 }
 
 
-                case 4 -> System.out.println("Au revoir !");
-                default -> System.out.println("Choix invalide, tape 1, 2, 3 ou 4.");
+                case 4 -> {
+                    System.out.println("Séléctionner la tache a valider");
+                    valider = scanner.nextInt();
+                    scanner.nextLine();
+                    if (valider >= 1 && valider <= taches.size()) {
+                        taches.get((valider - 1)).setFinis(true);
+                        System.out.println("Tache n° " + valider +" : "  + "'" + taches.get((valider - 1)).getNom() + "'" + " a été validée");
+                    } else {
+                        System.out.println("Impossible de taper 0 ou de valider une tache inexistante !");
+                    }
+                }
+
+                case 5 -> System.out.println("Au revoir !");
+                default -> System.out.println("Choix invalide, tape 1, 2, 3, 4 ou 5.");
             }
         }
     }
