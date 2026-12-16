@@ -23,9 +23,12 @@ public class Main {
                 case 1 -> {
                     System.out.println("tapez la tache que vous voulez ajouter");
                     String nom = scanner.nextLine();
+                    System.out.println("tapez la niveau de priorité de la tache : 1=haute 2=moyenne 3=basse");
+                    int niveau = scanner.nextInt();
+                    scanner.nextLine();
                     System.out.println("tapez la date ou vous voulez effectuer cette tache");
                     String date = scanner.nextLine();
-                    Tache tache = new Tache(nom,date);
+                    Tache tache = new Tache(nom, niveau, date);
                     taches.add(tache);
                     System.out.println("Vous avez " + taches.size() + " taches");
                 }
@@ -33,13 +36,16 @@ public class Main {
                     if (taches.isEmpty()) {
                         System.out.println("il n'y a aucune tâche aujourd'hui");
                     } else {
-                        for (int i = 0; i < taches.size(); i++) {
-                            if (taches.get(i).getFinis()) {
-                            System.out.println("Tache n°" + (i + 1) + ": " + taches.get(i).getNom() + " [X] " + " pour le " + taches.get(i).getDate());
-                            } else {
-                                System.out.println("Tache n°" + (i + 1) + ": " + taches.get(i).getNom() + " [ ] " + " pour le " + taches.get(i).getDate());
+                        for (int i = 0; i < taches.size(); i++)
+                            if (taches.get(i).getNiveau() >= 1 && taches.get(i).getNiveau() <= 3) {
+                                {
+                                    if (taches.get(i).getFinis()) {
+                                            System.out.println("Tache n°" + (i + 1) + ": " + taches.get(i).getNom() + " [X] " + " pour le " + taches.get(i).getDate());
+                                    } else {
+                                        System.out.println("Tache n°" + (i + 1) + ": " + taches.get(i).getNom() + " [ ] " + " pour le " + taches.get(i).getDate());
+                                    }
+                                }
                             }
-                        }
                     }
                 }
                 case 3 -> {
@@ -60,7 +66,7 @@ public class Main {
                     scanner.nextLine();
                     if (valider >= 1 && valider <= taches.size()) {
                         taches.get((valider - 1)).setFinis(true);
-                        System.out.println("Tache n° " + valider +" : "  + "'" + taches.get((valider - 1)).getNom() + "'" + " a été validée");
+                        System.out.println("Tache n° " + valider + " : " + "'" + taches.get((valider - 1)).getNom() + "'" + " a été validée");
                     } else {
                         System.out.println("Impossible de taper 0 ou de valider une tache inexistante !");
                     }
